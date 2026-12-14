@@ -1,0 +1,40 @@
+import random
+ug = 0
+secret = random.randint(1,50)
+lives = "❤️ ❤️ ❤️ ❤️ ❤️"
+nog = 0
+while secret != ug or lives > "":
+    ug = int(input("Enter your number guess."))
+    nog += 1
+    if ug == secret:
+        print("You won! The number was",secret,"!")
+        break
+    else:
+        if nog == 5:
+            lives = ""
+        elif nog == 4:
+            lives = "❤️ "
+        elif nog == 3:
+            lives = "❤️ ❤️ "
+        elif nog == 2:
+            lives = "❤️ ❤️ ❤️ "
+        elif nog == 1:
+            lives = "❤️ ❤️ ❤️ ❤️ "
+        print("You have",lives,"remaining.")
+        if lives == "":
+            print("You lose! The secret number was",secret,".")
+            break
+        else:
+            if abs(secret - ug) <= 5:
+                print("You are hot!🔥")
+
+            elif abs(secret - ug) <= 10:
+                print("You are warm!🌡️")
+
+            elif abs(secret - ug) <= 15:
+                print("You are cold!🥶")
+
+            else:
+                print("You are ice cold.🧊")
+
+    
